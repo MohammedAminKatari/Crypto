@@ -1,0 +1,38 @@
+export const notifications = [
+  {
+    id: 'notice-security',
+    category: 'Security',
+    title: 'Review your account security',
+    message: 'Keep your demo profile protected by reviewing the security options in Settings.',
+    time: 'Today · 9:15 AM',
+    tone: 'purple',
+    unread: true,
+  },
+  {
+    id: 'notice-portfolio',
+    category: 'Portfolio',
+    title: 'Your portfolio snapshot is ready',
+    message: 'View your sample asset allocation and performance from the Overview page.',
+    time: 'Today · 8:30 AM',
+    tone: 'blue',
+    unread: true,
+  },
+  {
+    id: 'notice-transaction',
+    category: 'Transaction',
+    title: 'A sample transaction is pending',
+    message: 'The transaction history includes a pending example for display purposes only.',
+    time: 'Yesterday · 4:26 PM',
+    tone: 'orange',
+    unread: true,
+  },
+  {
+    id: 'notice-market',
+    category: 'Markets',
+    title: 'Market data is for demonstration',
+    message: 'Prices and market movements shown in this interface are mock values, not live data.',
+    time: 'Yesterday · 11:00 AM',
+    tone: 'green',
+    unread: false,
+  },
+]
