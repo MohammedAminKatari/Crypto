@@ -1,122 +1,91 @@
-import BalanceCard from '../components/BalanceCard.jsx'
-import CryptoTable from '../components/CryptoTable.jsx'
-import TransactionList from '../components/TransactionList.jsx'
-import { assets } from '../data/mockData.js'
-import { useNavigate } from 'react-router-dom'
-import useDemoWallet from '../context/useDemoWallet.js'
-import formatUsd from '../utils/formatUsd.js'
-import useTranslation from '../i18n/useTranslation.js'
+const summaryStats = [
+  { label: 'Current courses', value: '6', detail: '2 in progress today', icon: '▦', tone: 'blue' },
+  { label: 'Assignments due', value: '4', detail: 'Next: Algebra II', icon: '✓', tone: 'cyan' },
+  { label: 'Overall grade', value: 'A-', detail: 'Up 2% this month', icon: '↗', tone: 'purple' },
+  { label: 'Attendance', value: '96%', detail: 'Excellent attendance', icon: '◷', tone: 'green' },
+]
 
-const allocationColors = ['#4c73ff', '#9b7cf6', '#28c6b7', '#ffbd59', '#f28181', '#4b556b', '#a7b3c9']
+const schedule = [
+  { time: '8:30 AM', name: 'Advanced Mathematics', room: 'Room 204', tone: 'blue' },
+  { time: '10:15 AM', name: 'World History', room: 'Room 118', tone: 'orange' },
+  { time: '12:30 PM', name: 'Chemistry', room: 'Science Lab', tone: 'green' },
+  { time: '2:00 PM', name: 'English Literature', room: 'Room 302', tone: 'purple' },
+]
 
-function getAllocationGradient(walletAssets) {
-  let start = 0
-  const segments = walletAssets.map((asset, index) => {
-    const end = start + asset.allocationValue
-    const segment = `${allocationColors[index]} ${start}% ${end}%`
-    start = end
-    return segment
-  })
+const courses = [
+  { name: 'Advanced Mathematics', grade: 'A', progress: 78, tone: 'blue' },
+  { name: 'World History', grade: 'B+', progress: 64, tone: 'orange' },
+  { name: 'Chemistry', grade: 'A-', progress: 82, tone: 'green' },
+  { name: 'English Literature', grade: 'A', progress: 71, tone: 'purple' },
+]
 
-  return start > 0
-    ? `conic-gradient(${segments.join(', ')})`
-    : 'conic-gradient(#30394b 0 100%)'
-}
-
-// Main dashboard page with balances, chart, assets, and recent activity.
-export default function OverviewPage({ user }) {
-  const t = useTranslation()
-  const navigate = useNavigate()
-  const {
-    availableBalance,
-    investedBalance,
-    totalBalance,
-    walletAssets,
-    transactions,
-  } = useDemoWallet()
-  const otherAllocation = walletAssets
-    .slice(3)
-    .reduce((total, asset) => total + asset.allocationValue, 0)
-  const summaryStats = [
-    { label: 'Account balance', value: formatUsd(totalBalance), detail: 'Across all your assets', icon: '$', tone: 'blue' },
-    { label: 'Available balance', value: formatUsd(availableBalance), detail: 'Ready to invest', icon: '↓', tone: 'cyan' },
-    { label: 'Portfolio value', value: formatUsd(investedBalance), detail: 'Your invested assets', icon: '◒', tone: 'purple' },
-    { label: 'Total profit / loss', value: '+$1,284.72', detail: '+15.8% overall', icon: '↗', tone: 'green' },
-    { label: "Today's profit / loss", value: '+$126.40', detail: '+1.36% today', icon: '◷', tone: 'orange' },
-  ]
-
+export default function OverviewPage() {
   return (
     <div className="dashboard-body">
       <div className="page-heading">
         <div>
-          <span className="welcome-label">{t('YOUR PORTFOLIO')}</span>
-          <h1>{t('Welcome back, {name}', { name: user })}</h1>
-          <p>{t('Here’s your investment snapshot for today.')}</p>
+          <span className="welcome-label">STUDENT DASHBOARD</span>
+          <h1>Good morning, Jordan!</h1>
+          <p>Here’s what’s happening with your studies today.</p>
         </div>
-        <button
-          type="button"
-          className="deposit-button"
-          onClick={() => navigate('/wallet', { state: { openDialog: 'deposit' } })}
-        >
-          <span>＋</span> {t('Deposit')}
-        </button>
+        <button type="button" className="deposit-button"><span>＋</span> Join a class</button>
       </div>
 
-      {/* Show the account balances and daily performance. */}
-      <section className="summary-grid" aria-label={t('Account and portfolio summary')}>
+      <section className="summary-grid" aria-label="Student summary">
         {summaryStats.map((stat) => (
           <article className={`summary-card summary-card--${stat.tone}`} key={stat.label}>
-            <div className="summary-card-top">
-              <span>{t(stat.label)}</span>
-              <span className="summary-icon">{stat.icon}</span>
-            </div>
+            <div className="summary-card-top"><span>{stat.label}</span><span className="summary-icon">{stat.icon}</span></div>
             <strong>{stat.value}</strong>
-            <small>{t(stat.detail)}</small>
+            <small>{stat.detail}</small>
           </article>
         ))}
       </section>
 
-      {/* Show the portfolio chart beside its asset allocation. */}
-      <section className="overview-grid">
-        <BalanceCard balance={formatUsd(investedBalance)} change="+$126.40" changePercent="+1.36%" />
-
-        <article className="allocation-card">
-          <div className="card-label"><span>{t('Portfolio allocation')}</span><button aria-label={t('Options')}>•••</button></div>
-          <div className="donut" style={{ background: getAllocationGradient(walletAssets) }}>
-            <div><strong>{formatUsd(investedBalance)}</strong><span>{t('Invested')}</span></div>
+      <section className="school-grid">
+        <article className="school-card schedule-card">
+          <div className="section-heading">
+            <div><h2>Today’s schedule</h2><p>Thursday, December 17</p></div>
+            <button type="button">View calendar <span>→</span></button>
           </div>
-          <div className="allocation-list">
-            {walletAssets.slice(0, 3).map((asset, index) => (
-              <div key={asset.symbol}>
-                <span><i className="dot" style={{ background: allocationColors[index] }} />{asset.name}</span>
-                <strong>{asset.allocation}</strong>
+          <div className="class-list">
+            {schedule.map((item) => (
+              <div className="class-row" key={item.name}>
+                <time>{item.time}</time>
+                <span className={`class-dot class-dot--${item.tone}`} />
+                <div><strong>{item.name}</strong><small>{item.room}</small></div>
+                <button type="button" aria-label={`Open ${item.name}`}>›</button>
               </div>
             ))}
-            <div>
-              <span><i className="dot other" />{t('Other assets')}</span>
-              <strong>{otherAllocation.toFixed(1)}%</strong>
-            </div>
+          </div>
+        </article>
+
+        <article className="school-card activity-card">
+          <div className="section-heading">
+            <div><h2>Recent activity</h2><p>Latest updates</p></div>
+          </div>
+          <div className="activity-list">
+            <div><span className="activity-icon blue">✓</span><div><strong>Assignment submitted</strong><small>Algebra II · 20 min ago</small></div></div>
+            <div><span className="activity-icon green">A</span><div><strong>Grade posted</strong><small>Chemistry lab · 1 hour ago</small></div></div>
+            <div><span className="activity-icon orange">!</span><div><strong>New announcement</strong><small>Science fair · 2 hours ago</small></div></div>
           </div>
         </article>
       </section>
 
-      {/* Reuse shared components for the asset and transaction lists. */}
-      <section className="bottom-grid">
-        <article className="market-section">
-          <div className="section-heading">
-            <div><h2>{t('Market watchlist')}</h2><p>{t('Top assets by market activity')}</p></div>
-            <button onClick={() => navigate('/markets')}>{t('View all')} <span>→</span></button>
-          </div>
-          <CryptoTable items={assets.slice(0, 4)} />
-        </article>
-
-        <article className="transactions-section">
-          <div className="section-heading">
-            <div><h2>{t('Recent transactions')}</h2><p>{t('Your latest account activity')}</p></div>
-            <button onClick={() => navigate('/transactions')}>{t('See all')} <span>→</span></button>
-          </div>
-          <TransactionList items={transactions.slice(0, 7)} />
-        </article>
+      <section className="school-card courses-card">
+        <div className="section-heading">
+          <div><h2>Course progress</h2><p>Your classes this semester</p></div>
+          <button type="button">View all courses <span>→</span></button>
+        </div>
+        <div className="course-grid">
+          {courses.map((course) => (
+            <article className="course-item" key={course.name}>
+              <div className={`course-icon course-icon--${course.tone}`}>{course.name.charAt(0)}</div>
+              <div className="course-info"><strong>{course.name}</strong><small>Fall semester</small></div>
+              <div className="course-grade"><strong>{course.grade}</strong><small>Grade</small></div>
+              <div className="course-progress"><span><i style={{ width: `${course.progress}%` }} /></span><small>{course.progress}% complete</small></div>
+            </article>
+          ))}
+        </div>
       </section>
     </div>
   )

@@ -2,12 +2,9 @@ import { useState } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Sidebar from '../components/Sidebar.jsx'
-import useAuth from '../context/useAuth.js'
-
 export default function Dashboard() {
-  const { user, profile, profilePhoto, logout, updateProfile, updateProfilePhoto } = useAuth()
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [marketSearch, setMarketSearch] = useState('')
+  const [search, setSearch] = useState('')
   const navigate = useNavigate()
 
   return (
@@ -15,33 +12,18 @@ export default function Dashboard() {
       <Sidebar
         onMenuClose={() => setSidebarOpen(false)}
         isOpen={sidebarOpen}
-        user={user}
-        profilePhoto={profilePhoto}
-        onLogout={logout}
       />
       <main className="main-content">
         <Navbar
-          user={user}
-          profilePhoto={profilePhoto}
-          search={marketSearch}
-          onSearchChange={setMarketSearch}
+          search={search}
+          onSearchChange={setSearch}
           onSearchSubmit={(event) => {
             event.preventDefault()
-            navigate('/markets')
+            navigate('/courses')
           }}
-          onSearchSelect={() => navigate('/markets')}
           onMenuOpen={() => setSidebarOpen(true)}
         />
-        <Outlet context={{
-          searchText: marketSearch,
-          onSearchChange: setMarketSearch,
-          user,
-          profilePhoto,
-          profile,
-          updateProfile,
-          updateProfilePhoto,
-          onLogout: logout,
-        }} />
+        <Outlet />
       </main>
     </div>
   )

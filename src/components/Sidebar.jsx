@@ -4,17 +4,16 @@ import Icon from './Icon.jsx'
 import useTranslation from '../i18n/useTranslation.js'
 
 const navItems = [
-  { path: '/dashboard', label: 'Overview', icon: 'grid' },
-  { path: '/wallet', label: 'Wallet', icon: 'wallet' },
-  { path: '/portfolio', label: 'My Portfolio', icon: 'wallet' },
-  { path: '/markets', label: 'Markets', icon: 'chart' },
-  { path: '/notifications', label: 'Notifications', icon: 'bell' },
-  { path: '/transactions', label: 'Transactions', icon: 'swap' },
-  { path: '/discover', label: 'Discover', icon: 'compass' },
+  { path: '/dashboard', label: 'Dashboard', icon: 'grid' },
+  { path: '/courses', label: 'My Courses', icon: 'book' },
+  { path: '/assignments', label: 'Assignments', icon: 'clipboard' },
+  { path: '/schedule', label: 'Schedule', icon: 'calendar' },
+  { path: '/grades', label: 'Grades', icon: 'chart' },
+  { path: '/messages', label: 'Messages', icon: 'chat' },
   { path: '/settings', label: 'Settings', icon: 'setting' },
 ]
 
-export default function Sidebar({ onMenuClose, isOpen, user, profilePhoto, onLogout }) {
+export default function Sidebar({ onMenuClose, isOpen }) {
   const t = useTranslation()
   return (
     <>
@@ -42,12 +41,10 @@ export default function Sidebar({ onMenuClose, isOpen, user, profilePhoto, onLog
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <button onClick={onLogout}><Icon name="logout" /><span>{t('Log out')}</span></button>
+          <button type="button"><Icon name="help" /><span>{t('Help Center')}</span></button>
           <div className="sidebar-profile">
-            <div className="avatar">
-              {profilePhoto ? <img src={profilePhoto} alt="" /> : user.charAt(0).toUpperCase()}
-            </div>
-            <div><strong>{user}</strong><span>{t('Premium account')}</span></div>
+            <div className="avatar">JM</div>
+            <div><strong>Jordan Mitchell</strong><span>{t('Student')}</span></div>
             <b>•••</b>
           </div>
         </div>
